@@ -5,10 +5,12 @@ import {
   ArrowDown,
   ArrowUpRight,
   Boxes,
+  BrainCircuit,
   Cloud,
   Code2,
   Container,
   Cpu,
+  Download,
   Layers,
   Mail,
   MapPin,
@@ -16,22 +18,51 @@ import {
   ShieldCheck,
   Workflow,
   Terminal,
-  BrainCircuit,
 } from "lucide-react";
 
+const socialLinks = {
+  linkedin: "https://www.linkedin.com/in/pradeep-raj-0a000821a/",
+  github: "https://github.com/imcloudengineer",
+  email: "imcloudengineer@gmail.com",
+};
+
 const skills = [
-  { name: "Platform Engineering", detail: "Cloud-native platforms", icon: Layers },
-  { name: "AI Infrastructure", detail: "LLM serving & AI platforms", icon: BrainCircuit },
-  { name: "AWS & Azure", detail: "Multi-cloud infrastructure", icon: Cloud },
-  { name: "Kubernetes", detail: "EKS & container orchestration", icon: Boxes },
-  { name: "Infrastructure as Code", detail: "Terraform & automation", icon: Terminal },
-  { name: "SRE & DevSecOps", detail: "Reliability & security", icon: ShieldCheck },
+  {
+    name: "Platform Engineering",
+    detail: "Cloud-native platforms & automation",
+    icon: Layers,
+  },
+  {
+    name: "AI Infrastructure",
+    detail: "LLM serving & AI platforms",
+    icon: BrainCircuit,
+  },
+  {
+    name: "Cloud Engineering",
+    detail: "AWS & Microsoft Azure",
+    icon: Cloud,
+  },
+  {
+    name: "Kubernetes",
+    detail: "EKS & container orchestration",
+    icon: Boxes,
+  },
+  {
+    name: "Infrastructure as Code",
+    detail: "Terraform & automation",
+    icon: Terminal,
+  },
+  {
+    name: "SRE & DevSecOps",
+    detail: "Reliability, security & observability",
+    icon: ShieldCheck,
+  },
 ];
 
 const technologies = [
   "AWS",
   "Microsoft Azure",
-  "EKS",
+  "Amazon EKS",
   "EC2",
   "VPC",
   "IAM",
@@ -67,36 +98,40 @@ const projects = [
     title: "Enterprise Cloud Platform Engineering",
     category: "CLOUD & PLATFORM ENGINEERING",
     description:
-      "Enterprise cloud infrastructure and Kubernetes platform engineering, including AWS EKS, Terraform, secure networking, Helm deployments and production operations.",
+      "Enterprise cloud infrastructure and Kubernetes platform engineering involving AWS EKS, Terraform, secure networking, Helm deployments and production operations.",
     stack: ["AWS", "EKS", "Terraform", "Helm"],
     icon: Cloud,
+    status: "Enterprise experience",
   },
   {
     number: "02",
     title: "GitOps & CI/CD Automation",
     category: "DEVOPS AUTOMATION",
     description:
-      "Automated software delivery workflows, container image pipelines and GitOps-based deployment practices to improve release consistency and operational efficiency.",
+      "Software delivery automation, container image pipelines and GitOps-based deployment practices designed to improve release consistency and operational efficiency.",
     stack: ["GitLab CI", "Jenkins", "Argo CD", "Docker"],
     icon: Workflow,
+    status: "Enterprise experience",
   },
   {
     number: "03",
     title: "Production Observability & Reliability",
     category: "SRE & OBSERVABILITY",
     description:
-      "Platform monitoring, metrics, dashboards and operational visibility using monitoring and observability tools to support reliable enterprise workloads.",
+      "Monitoring, metrics, dashboards and operational visibility using observability tools to support reliable enterprise workloads and production operations.",
     stack: ["Prometheus", "Grafana", "CloudWatch", "OpenTelemetry"],
     icon: Activity,
+    status: "Enterprise experience",
   },
   {
     number: "04",
     title: "AI Infrastructure & LLM Platform",
-    category: "AI PLATFORM ENGINEERING · IN PROGRESS",
+    category: "AI PLATFORM ENGINEERING",
     description:
-      "Hands-on portfolio project exploring containerized LLM inference, Python APIs, Kubernetes deployment, infrastructure automation and AI workload observability.",
+      "Hands-on portfolio initiative exploring containerized LLM inference, Python APIs, Kubernetes deployment, infrastructure automation and AI workload observability.",
     stack: ["Python", "FastAPI", "vLLM", "Kubernetes"],
     icon: Cpu,
+    status: "Portfolio project · In progress",
   },
 ];
 
@@ -106,16 +141,29 @@ const experience = [
     role: "Senior DevOps Engineer / Consultant",
     company: "Capgemini Technology Services India Limited",
     description:
-      "Working on enterprise cloud and platform engineering initiatives, supporting AWS infrastructure, Kubernetes workloads, CI/CD automation, Infrastructure as Code, observability and production reliability.",
+      "Supporting enterprise cloud and platform engineering initiatives for a large enterprise account. Responsibilities include AWS infrastructure, Kubernetes workloads, CI/CD automation, Terraform-based infrastructure provisioning, monitoring, troubleshooting and production reliability.",
+    achievements: [
+      "Automated Java application build and deployment workflows.",
+      "Implemented Terraform remote state management using AWS S3 and DynamoDB.",
+      "Worked with AWS networking, compute, IAM and load-balancing infrastructure.",
+      "Supported production incidents and Kubernetes-based application platforms.",
+    ],
     tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "DevSecOps"],
   },
 ];
 
-const socialLinks = {
-  linkedin: "https://www.linkedin.com/in/pradeep-raj-0a000821a/",
-  github: "https://github.com/imcloudengineer",
-  email: "imcloudengineer@gmail.com",
-};
+function ResumeButton({ secondary = false }: { secondary?: boolean }) {
+  return (
+    <a
+      href="/resume.pdf"
+      download="Pradeep_Raj_Senior_Cloud_DevOps_Engineer.pdf"
+      className={secondary ? "button button-secondary" : "button button-primary"}
+    >
+      <Download size={17} />
+      Download Resume
+    </a>
+  );
+}
 
 export default function Home() {
   return (
@@ -134,14 +182,15 @@ export default function Home() {
           <a href="#contact">Contact</a>
         </div>
 
-        <a
-          href={socialLinks.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="nav-cta"
-        >
-          Let&apos;s connect <ArrowUpRight size={15} />
-        </a>
+        <div className="nav-links">
+          <a
+            href="/resume.pdf"
+            className="nav-cta"
+            download="Pradeep_Raj_Resume.pdf"
+          >
+            Resume <Download size={15} />
+          </a>
+        </div>
       </nav>
 
       {/* HERO */}
@@ -149,10 +198,10 @@ export default function Home() {
         <div className="hero-content">
           <div className="availability">
             <span className="status-dot" />
-            PLATFORM ENGINEERING • CLOUD • AI INFRASTRUCTURE
+            OPEN TO INTERNATIONAL OPPORTUNITIES
           </div>
 
-          <p className="eyebrow">HELLO, I&apos;M PRADEEP RAJ</p>
+          <p className="eyebrow">HELLO, I'M PRADEEP RAJ</p>
 
           <h1>
             Engineering
@@ -164,16 +213,18 @@ export default function Home() {
 
           <p className="hero-description">
             Senior Cloud & DevOps Engineer with 10 years of experience
-            in cloud infrastructure, Kubernetes, automation and
-            enterprise production operations. Focused on Platform
-            Engineering and expanding into AI Infrastructure, MLOps
-            and LLMOps.
+            in enterprise cloud infrastructure, Kubernetes, automation
+            and production operations. Focused on Platform Engineering,
+            cloud-native architecture and expanding into AI Infrastructure,
+            MLOps and LLMOps.
           </p>
 
           <div className="hero-actions">
             <a href="#projects" className="button button-primary">
               Explore my work <ArrowUpRight size={17} />
             </a>
+
+            <ResumeButton secondary />
 
             <a href="#contact" className="button button-secondary">
               Contact me
@@ -182,7 +233,7 @@ export default function Home() {
 
           <div className="hero-location">
             <MapPin size={15} />
-            Pune, India <span>•</span> Open to international relocation
+            Pune, India <span>•</span> Open to UAE, Middle East and Europe
           </div>
         </div>
 
@@ -234,7 +285,7 @@ export default function Home() {
 
         <div className="stat">
           <strong>K8s</strong>
-          <span>Platform engineering</span>
+          <span>Container platforms</span>
         </div>
 
         <div className="stat">
@@ -258,21 +309,28 @@ export default function Home() {
         <div className="about-grid">
           <div className="about-copy">
             <p>
-              I&apos;m a Senior Cloud & DevOps Engineer with 10 years of
+              I'm a Senior Cloud & DevOps Engineer with 10 years of
               experience in cloud infrastructure, automation,
               Kubernetes and enterprise production operations.
             </p>
 
             <p>
-              My technical experience includes AWS, Azure cloud
-              support, Kubernetes, Terraform, Docker, Helm,
-              CI/CD, GitOps, monitoring and DevSecOps.
+              My experience includes AWS, Azure cloud support,
+              Kubernetes, Terraform, Docker, Helm, GitLab CI/CD,
+              Jenkins, Argo CD, monitoring, infrastructure automation
+              and DevSecOps.
             </p>
 
             <p>
-              I&apos;m focused on evolving towards Platform Engineering
-              and AI Infrastructure, exploring scalable AI platforms,
-              LLM inference, MLOps and LLMOps through hands-on projects.
+              I enjoy designing reliable infrastructure, automating
+              complex deployments, improving platform operations and
+              solving production engineering challenges.
+            </p>
+
+            <p>
+              I'm also developing practical skills in AI Infrastructure,
+              LLM inference, MLOps and LLMOps through hands-on
+              portfolio projects.
             </p>
 
             <a
@@ -352,7 +410,7 @@ export default function Home() {
       {/* PROJECTS */}
       <section className="content-section section-wrap" id="projects">
         <div className="section-heading">
-          <p className="eyebrow">03 / SELECTED WORK & PROJECTS</p>
+          <p className="eyebrow">03 / ENGINEERING WORK & PROJECTS</p>
 
           <h2>
             Engineering solutions
@@ -361,10 +419,9 @@ export default function Home() {
           </h2>
 
           <p className="section-intro">
-            Selected engineering areas and hands-on initiatives.
-            Enterprise work is generalized to respect client
-            confidentiality. AI infrastructure work is identified
-            separately as a portfolio project.
+            Selected enterprise engineering experience and hands-on
+            portfolio initiatives. Client-specific implementation
+            details are generalized to respect confidentiality.
           </p>
         </div>
 
@@ -392,9 +449,24 @@ export default function Home() {
                     <span key={item}>{item}</span>
                   ))}
                 </div>
+
+                <p className="project-category" style={{ marginTop: "18px" }}>
+                  {project.status}
+                </p>
               </article>
             );
           })}
+        </div>
+
+        <div style={{ marginTop: "32px" }}>
+          <a
+            href={socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            Explore my GitHub projects <ArrowUpRight size={16} />
+          </a>
         </div>
       </section>
 
@@ -424,6 +496,17 @@ export default function Home() {
                   {item.description}
                 </p>
 
+                <ul style={{ paddingLeft: "20px", marginTop: "16px" }}>
+                  {item.achievements.map((achievement) => (
+                    <li
+                      key={achievement}
+                      style={{ marginBottom: "9px", lineHeight: 1.7 }}
+                    >
+                      {achievement}
+                    </li>
+                  ))}
+                </ul>
+
                 <div className="project-tags">
                   {item.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
@@ -441,19 +524,19 @@ export default function Home() {
 
       {/* CONTACT */}
       <section className="contact-section section-wrap" id="contact">
-        <p className="eyebrow">05 / LET&apos;S CONNECT</p>
+        <p className="eyebrow">05 / LET'S CONNECT</p>
 
         <h2>
-          Let&apos;s build
+          Let's build
           <br />
           <span>what comes next.</span>
         </h2>
 
         <p className="contact-description">
           Interested in Cloud Engineering, Platform Engineering,
-          AI Infrastructure, MLOps or SRE opportunities?
-          I&apos;m open to connecting with teams across the UAE,
-          Middle East and Europe.
+          AI Infrastructure, MLOps, LLMOps or SRE opportunities?
+          I'm open to connecting with recruiters, engineering leaders
+          and teams across the UAE, Middle East and Europe.
         </p>
 
         <div className="contact-actions">
@@ -481,11 +564,20 @@ export default function Home() {
           >
             <Code2 size={17} /> GitHub
           </a>
+
+          <ResumeButton secondary />
         </div>
 
         <div className="contact-location">
-          <MapPin size={15} /> Based in Pune, India · Open to relocation
+          <MapPin size={15} />
+          Based in Pune, India · Open to international relocation
         </div>
+
+        <p style={{ marginTop: "16px", fontSize: "14px" }}>
+          <a href={`mailto:${socialLinks.email}`} className="text-link">
+            {socialLinks.email}
+          </a>
+        </p>
       </section>
 
       {/* FOOTER */}
@@ -494,13 +586,15 @@ export default function Home() {
           PR<span>.</span>
         </a>
 
-        <p>Designed & built by Pradeep Raj</p>
+        <p>Cloud • DevOps • Platform Engineering • AI Infrastructure</p>
 
         <a
-          href={`mailto:${socialLinks.email}`}
+          href={socialLinks.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
           className="footer-email"
         >
-          <Mail size={15} /> Contact me
+          LinkedIn <ArrowUpRight size={15} />
         </a>
 
         <span className="copyright">© 2026 Pradeep Raj</span>
